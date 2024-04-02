@@ -1,0 +1,33 @@
+{
+    "private": true,
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build"
+    },
+    "devDependencies": {
+        "@arco-design/web-vue": "^2.45.1",
+        "@popperjs/core": "^2.11.6",
+        "@vitejs/plugin-vue": "^4.0.0",
+        "axios": "^1.1.2",
+        "bootstrap": "^5.2.3",
+        "laravel-vite-plugin": "^0.7.2",
+        "sass": "^1.56.1",
+        "vite": "^4.0.0",
+        "vue": "^3.2.37"
+    },
+    "dependencies": {
+        "@chenfengyuan/vue-qrcode": "^2.0.0",
+        "@vant/touch-emulator": "^1.4.0",
+        "@vee-validate/i18n": "^4.7.4",
+        "@vee-validate/rules": "^4.7.4",
+        "lodash": "^4.17.21",
+        "nprogress": "^0.2.0",
+        "vant": "^4.1.1",
+        "vee-validate": "^4.7.4",
+        "vue": "^3.2.47",
+        "vue-loader": "^17.0.1",
+        "vue-router": "^4.1.6",
+        "vuex": "^4.0.2",
+        "vuex-persistedstate": "^4.1.0"
+    }
+}
