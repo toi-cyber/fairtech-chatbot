@@ -24,7 +24,7 @@
       <q-page-sticky position="top" :offset="[0, 35]">
         <div class="chat-big-icon-box sticky-div">
           <div class="chat-big-icon-set">
-            <video class="chat-big-icon" ref="videoPlayer" autoplay loop muted src="/public/test_video.mp4" playsinline
+            <video class="chat-big-icon" ref="videoPlayer" autoplay loop muted src="/test_video.mp4" playsinline
               webkit-playsinline></video>
           </div>
         </div>
@@ -44,11 +44,11 @@ defineOptions({
 const message = ref('');
 const messages = ref([
   { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
-  { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you?'], sent: false, stamp: '4 minutes ago' },
+  { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you1?'], sent: false, stamp: '4 minutes ago' },
   { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
-  { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you?'], sent: false, stamp: '4 minutes ago' },
+  { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you2?'], sent: false, stamp: '4 minutes ago' },
   { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
-  { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you?'], sent: false, stamp: '4 minutes ago' },
+  { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you3?'], sent: false, stamp: '4 minutes ago' },
   { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
   { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you?'], sent: false, stamp: '4 minutes ago' },
   { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
@@ -59,10 +59,12 @@ const audioMap = new Map(); // 保存播放过的音频
 const currentAudio = ref(null); // 当前正在播放的音频实例
 const isRequesting = ref(false); // 标志位，表示是否正在请求
 
-const sendMessage = () => {
+const sendMessage =async () => {
   if (message.value.trim() !== '') {
     messages.value.push({ name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: [message.value], sent: true, stamp: 'just now' });
+    const question = message.value;
     message.value = '';
+    await fetchAnswer(question);
   }
 };
 
@@ -110,6 +112,48 @@ const toggleAudio = async (msg) => {
       isRequesting.value = false;
     }
   }
+};
+const fetchAnswer = async (question) => {
+  const url = `/api/openai-stream?question=${encodeURIComponent(question)}&chatModel=4.0&chat_id=l-11ae4b61-d191`;
+  console.log(url);
+
+  try {
+    const source = new EventSource(url);
+    let streamMessage = '';
+
+    source.addEventListener('open', (event) => {
+      console.log('Connection was opened.');
+      messages.value.push({ name: 'assistant', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: [''], sent: false, stamp: new Date().toLocaleTimeString() });
+    }, false);
+
+    source.addEventListener('message', (event) => {
+      streamMessage += event.data;
+      const lastMessage = messages.value[messages.value.length - 1];
+      lastMessage.text[0] = streamMessage;
+      scrollToBottom();
+      if (event.data === 'アクセス回数が制限を超えました。') {
+        source.close();
+        // 添加相应的处理，例如显示提示信息
+        console.log('Access limit exceeded.');
+      }
+    });
+
+    source.addEventListener('error', (event) => {
+      if (event.eventPhase === EventSource.CLOSED) {
+        source.close();
+      }
+    });
+  } catch (error) {
+    console.error('Error during fetching answer:', error);
+    // 显示错误提示
+  }
+};
+
+const scrollToBottom = () => {
+  // 实现滚动到底部的逻辑，例如：
+  setTimeout(() => {
+    window.scrollTo(0, document.body.scrollHeight);
+  }, 100);
 };
 
 const playAudio = (msg, url) => {
