@@ -1,5 +1,6 @@
 window.onload = function () {
   (function () {
+    const { bot_url } = window.botVar;
     // 创建一个容器来包含 iframe 和关闭按钮
     var container = document.createElement("div");
     container.style.position = "fixed";
@@ -16,16 +17,16 @@ window.onload = function () {
 
     // 创建一个 iframe 元素
     var iframe = document.createElement("iframe");
-    iframe.src = "http://localhost:9001/#/chat"; // 替换为您实际的聊天页面 URL
+    iframe.src = bot_url+"/#/chat"; // 替换为您实际的聊天页面 URL
     iframe.style.width = "100%";
     iframe.style.height = "100%";
     iframe.style.border = "none";
     iframe.style.borderRadius = "10px";
 
     // 创建关闭按钮
+    const closeIconUrl = bot_url+ '/icons/close.png';
     var closeButton = document.createElement("div");
-    closeButton.innerHTML =
-      '<img src="http://localhost:9000/icons/close.png" alt="Close" style="width: 24px; height: 24px;" />';
+    closeButton.innerHTML = `<img src="${closeIconUrl}" alt="Close" style="width: 24px; height: 24px;" />`;;
     closeButton.style.position = "absolute";
     closeButton.style.top = "10px";
     closeButton.style.left = "10px";
@@ -44,9 +45,10 @@ window.onload = function () {
     container.appendChild(iframe);
 
     // 创建一个按钮来控制 iframe 的显示和隐藏
+    const iconUrl = bot_url+ '/icons/fufu.png';
     var button = document.createElement("div");
     button.innerHTML =
-      '<img src="http://localhost:9000/icons/fufu.png" alt="Chat" style="width: 50px; height: 50px;" />';
+      `<img src="${iconUrl}" alt="Chat" style="width: 50px; height: 50px;" />`;
     button.style.position = "fixed";
     button.style.bottom = "20px";
     button.style.right = "20px";

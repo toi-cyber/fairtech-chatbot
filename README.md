@@ -38,7 +38,13 @@ quasar build
 To embed the chat bot on your website, add the following script tag to your HTML file, replacing `YOUR_URL` with the actual URL where your chat bot is deployed:
 
 ```html
-<script src="http://YOUR_URL/embed.js"></script>
+<script>
+  (function() {window.botVar = {bot_url: 'http://YOUR_URL'};
+    var script = document.createElement('script');
+    script.src = window.botVar.bot_url+'/embed.js';
+    document.head.appendChild(script);
+  })();
+</script>
 ```
 
 ### Customize the configuration
