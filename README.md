@@ -14,14 +14,12 @@ npm install
 quasar dev
 ```
 
-
 ### Lint the files
 ```bash
 yarn lint
 # or
 npm run lint
 ```
-
 
 ### Format the files
 ```bash
@@ -30,11 +28,17 @@ yarn format
 npm run format
 ```
 
-
-
 ### Build the app for production
 ```bash
 quasar build
+```
+
+### Embed the Chat Bot on Your Website
+
+To embed the chat bot on your website, add the following script tag to your HTML file, replacing `YOUR_URL` with the actual URL where your chat bot is deployed:
+
+```html
+<script src="http://YOUR_URL/embed.js"></script>
 ```
 
 ### Customize the configuration
