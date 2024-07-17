@@ -97,7 +97,7 @@ module.exports = configure(function (/* ctx */) {
       open: true, // opens browser window automatically
       proxy: {
         '/api': {
-          target: 'https://haruka.hokuto.io',
+          target: 'https://haruka.develop.ooo',
           changeOrigin: true,
           pathRewrite: { '^/api': '' }
         }
