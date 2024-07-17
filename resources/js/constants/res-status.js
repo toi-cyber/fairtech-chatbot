@@ -1,5 +1,0 @@
-export const status = {
-    RES_JSON_STATUS_NORMAL: 1,
-    RES_JSON_STATUS_APP_ERROR: 8,
-    RES_JSON_STATUS_SYS_ERROR: 9,
-};
