@@ -5,7 +5,7 @@ const routes = [
     children: [{ path: "", component: () => import("pages/IndexPage.vue") }],
   },
   {
-    path: "/chat",
+    path: "/chatbot",
     component: () => import("pages/ChatBot.vue"),
   },
   // Always leave this as last one,
