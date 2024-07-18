@@ -54,7 +54,7 @@ module.exports = configure(function (/* ctx */) {
 
       publicPath: "/",
       // analyze: true,
-      env: {API_URL: "https://haruka.develop.ooo/"},
+      env: {API_URL: "https://haruka.develop.ooo"},
       // rawDefine: {}
       // ignorePublicFolder: true,
       // minify: false,
