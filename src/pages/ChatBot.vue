@@ -2,8 +2,9 @@
   <q-layout view="hhh Lpr fFf" style="background-color: aliceblue;">
     <q-footer elevated class="chat-footer">
       <q-toolbar class="chat-toolbar">
-        <q-input v-model="message" placeholder="Type a message" outlined dense class="chat-input"
-          @keyup.enter="sendMessage" />
+        <form @submit.prevent="sendMessage" class="full-width">
+          <q-input v-model="message" placeholder="Type a message" outlined dense class="chat-input" />
+        </form>
         <q-btn flat dense round :icon="isChatRequesting ? 'pause' : 'send'" @click="sendMessage" class="send-button"
           :disabled="false" />
       </q-toolbar>
