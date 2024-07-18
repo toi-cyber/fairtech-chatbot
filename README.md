@@ -32,6 +32,10 @@ npm run format
 ```bash
 quasar build
 ```
+### Build the serve for production
+```bash
+quasar  serve dist/spa
+```
 
 ### Embed the Chat Bot on Your Website
 
