@@ -92,11 +92,11 @@ const sendMessage = async () => {
 
 const getIcon = (msg) => {
   if (currentAudio.value && currentAudio.value.msg === msg) {
-    return 'http://localhost:9000/icons/stop_circle.png';
+    return 'icons/stop_circle.png';
   } else if (audioMap.has(msg.text[0])) {
-    return 'http://localhost:9000/icons/replay.png';
+    return 'icons/replay.png';
   } else {
-    return 'http://localhost:9000/icons/play_circle.png';
+    return 'icons/play_circle.png';
   }
 };
 
