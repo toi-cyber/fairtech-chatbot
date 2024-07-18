@@ -17,7 +17,7 @@ window.onload = function () {
 
     // 创建一个 iframe 元素
     var iframe = document.createElement("iframe");
-    iframe.src = bot_url+"/#/chat"; // 替换为您实际的聊天页面 URL
+    iframe.src = bot_url+"/chatbot"; // 替换为您实际的聊天页面 URL
     iframe.style.width = "100%";
     iframe.style.height = "100%";
     iframe.style.border = "none";
