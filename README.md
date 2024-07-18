@@ -34,7 +34,7 @@ quasar build
 ```
 ### Build the serve for production
 ```bash
-quasar  serve dist/spa
+quasar  serve dist/spa --history
 ```
 
 ### Embed the Chat Bot on Your Website
