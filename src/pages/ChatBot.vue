@@ -44,16 +44,15 @@ defineOptions({
 
 const message = ref('');
 const messages = ref([
-  { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
-  { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you1?'], sent: false, stamp: '4 minutes ago' },
-  { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
-  { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you2?'], sent: false, stamp: '4 minutes ago' },
-  { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
-  { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you3?'], sent: false, stamp: '4 minutes ago' },
-  { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
-  { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you?'], sent: false, stamp: '4 minutes ago' },
-  { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
-  { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you?'], sent: false, stamp: '4 minutes ago' },
+  { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['こんにちは！'], sent: false, stamp: '' },
+  // { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
+  // { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you2?'], sent: false, stamp: '4 minutes ago' },
+  // { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
+  // { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you3?'], sent: false, stamp: '4 minutes ago' },
+  // { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
+  // { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you?'], sent: false, stamp: '4 minutes ago' },
+  // { name: 'me', avatar: 'https://cdn.quasar.dev/img/avatar4.jpg', text: ['hey, how are you?'], sent: true, stamp: '7 minutes ago' },
+  // { name: 'Jane', avatar: 'https://cdn.quasar.dev/img/avatar3.jpg', text: ['doing fine, how r you?'], sent: false, stamp: '4 minutes ago' },
   // 添加更多消息
 ]);
 const audioMap = new Map(); // 保存播放过的音频
