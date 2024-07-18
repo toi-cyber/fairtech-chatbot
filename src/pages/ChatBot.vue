@@ -118,7 +118,7 @@ const toggleAudio = async (msg) => {
   } else {
     isRequesting.value = true;
     try {
-      const response = await axios.post('/api/texttospeech', {
+      const response = await axios.post(process.env.API_URL +'/api/texttospeech', {
         text: msg.text[0],
         gender: 'M',
       }, { responseType: 'blob' });
@@ -139,7 +139,7 @@ const toggleAudio = async (msg) => {
 let currentSource = null; // 用于保存当前的 EventSource 实例
 
 const fetchAnswer = async (question) => {
-  const url = `/api/openai-stream?question=${encodeURIComponent(question)}&chatModel=4.0&chat_id=l-11ae4b61-d191`;
+  const url = process.env.API_URL + `/api/openai-stream?question=${encodeURIComponent(question)}&chatModel=4.0&chat_id=l-11ae4b61-d191`;
   console.log(url);
   isChatRequesting.value = true;
 
