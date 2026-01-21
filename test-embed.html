@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>チャットボット埋め込みテスト</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #333;
+        }
+        .content {
+            background-color: #f4f4f4;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>チャットボット埋め込みテスト</h1>
+
+    <div class="content">
+        <h2>テストページ</h2>
+        <p>このページは、チャットボットの埋め込み機能をテストするためのサンプルページです。</p>
+        <p>右下にチャットボットのアイコンが表示されているはずです。</p>
+        <p>アイコンをクリックすると、チャットウィンドウが開きます。</p>
+    </div>
+
+    <div class="content">
+        <h2>サンプルコンテンツ</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    </div>
+
+    <!-- チャットボット埋め込みスクリプト -->
+    <script>
+        (function() {
+            window.botVar = {bot_url: 'http://localhost:9000'};
+            var script = document.createElement('script');
+            script.src = window.botVar.bot_url+'/embed.js';
+            document.head.appendChild(script);
+        })();
+    </script>
+</body>
+</html>
